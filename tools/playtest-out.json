@@ -1,0 +1,652 @@
+{
+  "level": 1,
+  "metrics": {
+    "plotsTotal": 12,
+    "coverage": {
+      "min": 29,
+      "p25": 44,
+      "median": 47,
+      "max": 60,
+      "perPlot": [
+        60,
+        57,
+        47,
+        57,
+        47,
+        47,
+        47,
+        44,
+        32,
+        44,
+        30,
+        29
+      ]
+    },
+    "hudRects": {
+      "hudTop": null,
+      "buildCards": {
+        "x": 29,
+        "y": 780,
+        "w": 476,
+        "h": 93,
+        "visible": true,
+        "pointer": "auto"
+      },
+      "detailPanel": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "visible": false,
+        "pointer": "auto"
+      },
+      "hint": {
+        "x": 24,
+        "y": 84,
+        "w": 234,
+        "h": 36,
+        "visible": true,
+        "pointer": "none"
+      },
+      "banner": {
+        "x": 623,
+        "y": 99,
+        "w": 354,
+        "h": 54,
+        "visible": true,
+        "pointer": "none"
+      },
+      "overlay": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "visible": false,
+        "pointer": "auto"
+      }
+    },
+    "plotPx": {
+      "min": 48.1,
+      "median": 52.8,
+      "max": 61.9
+    },
+    "plotTargetsInGame": [
+      {
+        "i": 0,
+        "x": 675.9,
+        "y": 308.6,
+        "px": 48.1,
+        "pickKind": "plot",
+        "pickIndex": 0,
+        "dom": "renderCanvas",
+        "occupied": false
+      },
+      {
+        "i": 1,
+        "x": 640.4,
+        "y": 525.4,
+        "px": 61.9,
+        "pickKind": "plot",
+        "pickIndex": 1,
+        "dom": "renderCanvas",
+        "occupied": false
+      },
+      {
+        "i": 2,
+        "x": 663.8,
+        "y": 382.6,
+        "px": 52.8,
+        "pickKind": "plot",
+        "pickIndex": 2,
+        "dom": "renderCanvas",
+        "occupied": false
+      },
+      {
+        "i": 3,
+        "x": 936.2,
+        "y": 382.6,
+        "px": 52.8,
+        "pickKind": "plot",
+        "pickIndex": 3,
+        "dom": "renderCanvas",
+        "occupied": false
+      },
+      {
+        "i": 4,
+        "x": 924.1,
+        "y": 308.6,
+        "px": 48.1,
+        "pickKind": "plot",
+        "pickIndex": 4,
+        "dom": "renderCanvas",
+        "occupied": false
+      },
+      {
+        "i": 5,
+        "x": 800,
+        "y": 308.6,
+        "px": 48.1,
+        "pickKind": "plot",
+        "pickIndex": 5,
+        "dom": "renderCanvas",
+        "occupied": false
+      },
+      {
+        "i": 6,
+        "x": 959.6,
+        "y": 525.4,
+        "px": 61.9,
+        "pickKind": "plot",
+        "pickIndex": 6,
+        "dom": "renderCanvas",
+        "occupied": false
+      },
+      {
+        "i": 7,
+        "x": 800,
+        "y": 525.4,
+        "px": 61.9,
+        "pickKind": "plot",
+        "pickIndex": 7,
+        "dom": "renderCanvas",
+        "occupied": false
+      },
+      {
+        "i": 8,
+        "x": 1048.2,
+        "y": 308.6,
+        "px": 48.1,
+        "pickKind": "plot",
+        "pickIndex": 8,
+        "dom": "renderCanvas",
+        "occupied": false
+      },
+      {
+        "i": 9,
+        "x": 800,
+        "y": 382.6,
+        "px": 52.8,
+        "pickKind": "plot",
+        "pickIndex": 9,
+        "dom": "renderCanvas",
+        "occupied": false
+      },
+      {
+        "i": 10,
+        "x": 527.6,
+        "y": 382.6,
+        "px": 52.8,
+        "pickKind": "plot",
+        "pickIndex": 10,
+        "dom": "renderCanvas",
+        "occupied": false
+      },
+      {
+        "i": 11,
+        "x": 1102,
+        "y": 472.6,
+        "px": 58.5,
+        "pickKind": "plot",
+        "pickIndex": 11,
+        "dom": "renderCanvas",
+        "occupied": false
+      }
+    ],
+    "plotsUnderDomInGame": [],
+    "plotsPickFailed": [],
+    "fpsStart": 60,
+    "drag": {
+      "alphaBefore": 1.571,
+      "alphaAfter": 2.238,
+      "rotated": true,
+      "goldDelta": 0,
+      "towers": 0
+    },
+    "mid": {
+      "wave": 4,
+      "lives": 20,
+      "gold": 330,
+      "towers": 7
+    },
+    "detailPanel": {
+      "open": true,
+      "rect": [
+        1324,
+        706,
+        262,
+        180
+      ],
+      "inViewport": true,
+      "upgradeDisabled": false,
+      "upgradeText": "升级 ◈ 203"
+    },
+    "rangePreview": {
+      "exists": true,
+      "visible": true,
+      "scale": 9
+    },
+    "zoom": {
+      "radius": [
+        58,
+        27
+      ],
+      "plotsOnScreen": "12/12",
+      "pxMax": 147.7
+    },
+    "hotkeys": {
+      "after2": "frost",
+      "after3": "tesla",
+      "afterEsc": null
+    },
+    "pausedClick": {
+      "paused": true,
+      "built": 0,
+      "hint": "已暂停 · 按空格继续后再生效"
+    },
+    "playerResult": {
+      "wave": 20,
+      "lives": 11,
+      "towers": 12,
+      "score": 44084,
+      "over": true
+    },
+    "end": {
+      "title": "第 1 关 · 防线守住了",
+      "wave": "20",
+      "score": "44084",
+      "restartInView": true
+    },
+    "leakByType": {
+      "flyer": 1,
+      "tank": 1,
+      "boss": 1
+    },
+    "hudRectsSmall": {
+      "hudTop": null,
+      "buildCards": {
+        "x": 29,
+        "y": 648,
+        "w": 476,
+        "h": 93,
+        "visible": true,
+        "pointer": "auto"
+      },
+      "detailPanel": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "visible": false,
+        "pointer": "auto"
+      },
+      "hint": {
+        "x": 24,
+        "y": 76,
+        "w": 171,
+        "h": 36,
+        "visible": false,
+        "pointer": "none"
+      },
+      "banner": {
+        "x": 626,
+        "y": 76,
+        "w": 115,
+        "h": 52,
+        "visible": false,
+        "pointer": "none"
+      },
+      "overlay": {
+        "x": 0,
+        "y": 0,
+        "w": 1366,
+        "h": 768,
+        "visible": true,
+        "pointer": "auto"
+      }
+    },
+    "smallScreen": {
+      "rects": [
+        {
+          "id": "buildCards",
+          "x": 29,
+          "y": 648,
+          "w": 476,
+          "h": 93
+        },
+        {
+          "id": "detailPanel",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      ],
+      "overlaps": []
+    }
+  },
+  "waves": [
+    {
+      "wave": 1,
+      "lives": 20,
+      "gold": 228,
+      "score": 281,
+      "towers": 2,
+      "fps": 59.9,
+      "sec": 11
+    },
+    {
+      "wave": 2,
+      "lives": 20,
+      "gold": 193,
+      "score": 723,
+      "towers": 4,
+      "fps": 60,
+      "sec": 10
+    },
+    {
+      "wave": 3,
+      "lives": 20,
+      "gold": 337,
+      "score": 1368,
+      "towers": 5,
+      "fps": 60.1,
+      "sec": 18
+    },
+    {
+      "wave": 4,
+      "lives": 20,
+      "gold": 330,
+      "score": 2120,
+      "towers": 7,
+      "fps": 60,
+      "sec": 20
+    },
+    {
+      "wave": 5,
+      "lives": 11,
+      "gold": 397,
+      "score": 3155,
+      "towers": 8,
+      "fps": 59.9,
+      "sec": 41
+    },
+    {
+      "wave": 6,
+      "lives": 11,
+      "gold": 526,
+      "score": 4425,
+      "towers": 10,
+      "fps": 60,
+      "sec": 22
+    },
+    {
+      "wave": 7,
+      "lives": 11,
+      "gold": 648,
+      "score": 5802,
+      "towers": 12,
+      "fps": 60,
+      "sec": 22
+    },
+    {
+      "wave": 8,
+      "lives": 11,
+      "gold": 619,
+      "score": 7414,
+      "towers": 12,
+      "fps": 60,
+      "sec": 24
+    },
+    {
+      "wave": 9,
+      "lives": 11,
+      "gold": 766,
+      "score": 9195,
+      "towers": 12,
+      "fps": 60,
+      "sec": 26
+    },
+    {
+      "wave": 10,
+      "lives": 11,
+      "gold": 988,
+      "score": 11641,
+      "towers": 12,
+      "fps": 60,
+      "sec": 44
+    },
+    {
+      "wave": 11,
+      "lives": 11,
+      "gold": 924,
+      "score": 13752,
+      "towers": 12,
+      "fps": 59.9,
+      "sec": 22
+    },
+    {
+      "wave": 12,
+      "lives": 11,
+      "gold": 980,
+      "score": 16182,
+      "towers": 12,
+      "fps": 60,
+      "sec": 27
+    },
+    {
+      "wave": 13,
+      "lives": 11,
+      "gold": 1123,
+      "score": 18761,
+      "towers": 12,
+      "fps": 60,
+      "sec": 27
+    },
+    {
+      "wave": 14,
+      "lives": 11,
+      "gold": 1147,
+      "score": 21451,
+      "towers": 12,
+      "fps": 58.7,
+      "sec": 23
+    },
+    {
+      "wave": 15,
+      "lives": 11,
+      "gold": 1382,
+      "score": 24892,
+      "towers": 12,
+      "fps": 60,
+      "sec": 33
+    },
+    {
+      "wave": 16,
+      "lives": 11,
+      "gold": 1342,
+      "score": 28086,
+      "towers": 12,
+      "fps": 60,
+      "sec": 24
+    },
+    {
+      "wave": 17,
+      "lives": 11,
+      "gold": 1364,
+      "score": 31497,
+      "towers": 12,
+      "fps": 60,
+      "sec": 23
+    },
+    {
+      "wave": 18,
+      "lives": 11,
+      "gold": 1745,
+      "score": 35077,
+      "towers": 12,
+      "fps": 60,
+      "sec": 22
+    },
+    {
+      "wave": 19,
+      "lives": 11,
+      "gold": 1434,
+      "score": 38886,
+      "towers": 12,
+      "fps": 60,
+      "sec": 25
+    },
+    {
+      "wave": 20,
+      "lives": 11,
+      "gold": 2273,
+      "score": 44084,
+      "towers": 12,
+      "fps": 60,
+      "sec": 35
+    }
+  ],
+  "actions": [
+    "[08:29:47] 打开 file:///C:/Work/AI_WorkSpace/doubao/web3d-td/index.html",
+    "[08:29:51] 平台路径覆盖采样点: min 29 / 中位 47 / max 60",
+    "[08:29:52] 开局（生命 20 / 金币 280）",
+    "[08:29:52] 热区直径 px: {\"min\":48.1,\"median\":52.8,\"max\":61.9}",
+    "[08:29:52] 被 DOM 遮住: 0 | 拾取失败: 0",
+    "[08:29:53] 拖拽: alpha 1.571→2.238 转动=true 金币变化=0",
+    "[08:29:55] 建造 cannon @plot0（覆盖 60，金币 280→180）",
+    "[08:29:55] 建造 cannon @plot1（覆盖 57，金币 180→80）",
+    "[08:29:56] — 开第 1 波 —",
+    "[08:30:07] 第 1 波结束 | 生命 20 金币 228 塔 2 fps 59.9 | 11s",
+    "[08:30:08] 建造 cannon @plot3（覆盖 57，金币 228→128）",
+    "[08:30:08] 建造 cannon @plot2（覆盖 47，金币 128→28）",
+    "[08:30:08] — 开第 2 波 —",
+    "[08:30:18] 第 2 波结束 | 生命 20 金币 193 塔 4 fps 60 | 10s",
+    "[08:30:19] 建造 cannon @plot4（覆盖 47，金币 193→93）",
+    "[08:30:19] — 开第 3 波 —",
+    "[08:30:37] 第 3 波结束 | 生命 20 金币 337 塔 5 fps 60.1 | 18s",
+    "[08:30:38] 建造 frost @plot5（覆盖 47，金币 337→197）",
+    "[08:30:38] 建造 frost @plot6（覆盖 47，金币 197→57）",
+    "[08:30:39] — 开第 4 波 —",
+    "[08:30:58] 第 4 波结束 | 生命 20 金币 330 塔 7 fps 60 | 20s",
+    "[08:30:59] 详情面板 {\"open\":true,\"rect\":[1324,706,262,180],\"inViewport\":true,\"upgradeDisabled\":false,\"upgradeText\":\"升级 ◈ 203\"}",
+    "[08:31:00] 射程预览 {\"exists\":true,\"visible\":true,\"scale\":9}",
+    "[08:31:01] 滚轮 {\"radius\":[58,27],\"plotsOnScreen\":\"12/12\",\"pxMax\":147.7}",
+    "[08:31:03] 快捷键 2→frost 3→tesla Esc→null",
+    "[08:31:03] 暂停点击 {\"paused\":true,\"built\":0,\"hint\":\"已暂停 · 按空格继续后再生效\"}",
+    "[08:31:04] 建造 frost @plot7（覆盖 44，金币 200→60）",
+    "[08:31:45] 第 5 波结束 | 生命 11 金币 397 塔 8 fps 59.9 | 41s",
+    "[08:31:46] 建造 tesla @plot9（覆盖 44，金币 397→207）",
+    "[08:31:47] 建造 frost @plot8（覆盖 32，金币 207→67）",
+    "[08:31:47] — 开第 6 波 —",
+    "[08:32:10] 第 6 波结束 | 生命 11 金币 526 塔 10 fps 60 | 22s",
+    "[08:32:10] 建造 tesla @plot10（覆盖 30，金币 526→336）",
+    "[08:32:10] 建造 tesla @plot11（覆盖 29，金币 336→146）",
+    "[08:32:11] — 开第 7 波 —",
+    "[08:32:33] 第 7 波结束 | 生命 11 金币 648 塔 12 fps 60 | 22s",
+    "[08:32:34] 升级 frost（原 Lv1）金币 445",
+    "[08:32:35] 升级 frost（原 Lv1）金币 242",
+    "[08:32:35] 升级 frost（原 Lv1）金币 39",
+    "[08:32:36] — 开第 8 波 —",
+    "[08:33:00] 第 8 波结束 | 生命 11 金币 619 塔 12 fps 60 | 24s",
+    "[08:33:01] 升级 frost（原 Lv1）金币 416",
+    "[08:33:01] 升级 cannon（原 Lv1）金币 271",
+    "[08:33:02] 升级 cannon（原 Lv1）金币 126",
+    "[08:33:03] — 开第 9 波 —",
+    "[08:33:29] 第 9 波结束 | 生命 11 金币 766 塔 12 fps 60 | 26s",
+    "[08:33:29] 升级 cannon（原 Lv1）金币 621",
+    "[08:33:30] 升级 cannon（原 Lv1）金币 476",
+    "[08:33:30] 升级 cannon（原 Lv1）金币 331",
+    "[08:33:31] 升级 tesla（原 Lv1）金币 55",
+    "[08:34:16] 第 10 波结束 | 生命 11 金币 988 塔 12 fps 60 | 44s",
+    "[08:34:16] 升级 tesla（原 Lv1）金币 712",
+    "[08:34:17] 升级 tesla（原 Lv1）金币 436",
+    "[08:34:18] 升级 frost（原 Lv2）金币 156",
+    "[08:34:18] — 开第 11 波 —",
+    "[08:34:40] 第 11 波结束 | 生命 11 金币 924 塔 12 fps 59.9 | 22s",
+    "[08:34:41] 升级 frost（原 Lv2）金币 644",
+    "[08:34:41] 升级 frost（原 Lv2）金币 364",
+    "[08:34:42] 升级 frost（原 Lv2）金币 84",
+    "[08:34:43] — 开第 12 波 —",
+    "[08:35:10] 第 12 波结束 | 生命 11 金币 980 塔 12 fps 60 | 27s",
+    "[08:35:11] 升级 cannon（原 Lv2）金币 780",
+    "[08:35:11] 升级 cannon（原 Lv2）金币 580",
+    "[08:35:12] 升级 cannon（原 Lv2）金币 380",
+    "[08:35:12] 升级 cannon（原 Lv2）金币 180",
+    "[08:35:13] — 开第 13 波 —",
+    "[08:35:40] 第 13 波结束 | 生命 11 金币 1123 塔 12 fps 60 | 27s",
+    "[08:35:41] 升级 cannon（原 Lv2）金币 923",
+    "[08:35:42] 升级 tesla（原 Lv2）金币 543",
+    "[08:35:42] 升级 tesla（原 Lv2）金币 163",
+    "[08:35:43] — 开第 14 波 —",
+    "[08:36:06] 第 14 波结束 | 生命 11 金币 1147 塔 12 fps 58.7 | 23s",
+    "[08:36:06] 升级 tesla（原 Lv2）金币 767",
+    "[08:36:07] 升级 frost（原 Lv3）金币 410",
+    "[08:36:07] 升级 frost（原 Lv3）金币 53",
+    "[08:36:08] — 开第 15 波 —",
+    "[08:36:41] 第 15 波结束 | 生命 11 金币 1382 塔 12 fps 60 | 33s",
+    "[08:36:42] 升级 frost（原 Lv3）金币 1025",
+    "[08:36:42] 升级 frost（原 Lv3）金币 668",
+    "[08:36:43] 升级 cannon（原 Lv3）金币 413",
+    "[08:36:44] 升级 cannon（原 Lv3）金币 158",
+    "[08:36:44] — 开第 16 波 —",
+    "[08:37:08] 第 16 波结束 | 生命 11 金币 1342 塔 12 fps 60 | 24s",
+    "[08:37:08] 升级 cannon（原 Lv3）金币 1087",
+    "[08:37:09] 升级 cannon（原 Lv3）金币 832",
+    "[08:37:10] 升级 cannon（原 Lv3）金币 577",
+    "[08:37:10] 升级 tesla（原 Lv3）金币 92",
+    "[08:37:11] — 开第 17 波 —",
+    "[08:37:34] 第 17 波结束 | 生命 11 金币 1364 塔 12 fps 60 | 23s",
+    "[08:37:34] 升级 tesla（原 Lv3）金币 879",
+    "[08:37:35] 升级 tesla（原 Lv3）金币 394",
+    "[08:37:35] — 开第 18 波 —",
+    "[08:37:58] 第 18 波结束 | 生命 11 金币 1745 塔 12 fps 60 | 22s",
+    "[08:37:58] 升级 frost（原 Lv4）金币 1311",
+    "[08:37:59] 升级 frost（原 Lv4）金币 877",
+    "[08:37:59] 升级 frost（原 Lv4）金币 443",
+    "[08:38:00] 升级 frost（原 Lv4）金币 9",
+    "[08:38:01] — 开第 19 波 —",
+    "[08:38:25] 第 19 波结束 | 生命 11 金币 1434 塔 12 fps 60 | 25s",
+    "[08:38:26] 升级 cannon（原 Lv4）金币 1124",
+    "[08:38:27] 升级 cannon（原 Lv4）金币 814",
+    "[08:38:27] 升级 cannon（原 Lv4）金币 504",
+    "[08:38:28] 升级 cannon（原 Lv4）金币 194",
+    "[08:39:03] 第 20 波结束 | 生命 11 金币 2273 塔 12 fps 60 | 35s",
+    "[08:39:03] 玩家结局: 第 20 波 / 生命 11 / 塔 12 / 分 44084（已结束）",
+    "[08:39:04] 结算 {\"title\":\"第 1 关 · 防线守住了\",\"wave\":\"20\",\"score\":\"44084\",\"restartInView\":true}",
+    "[08:39:04] 漏怪统计 {\"flyer\":1,\"tank\":1,\"boss\":1}",
+    "[08:39:04] 击杀统计 {\"grunt\":448,\"runner\":156,\"tank\":95,\"flyer\":164,\"boss\":4}",
+    "[08:39:04] 建造 12 次 / 升级 44 次 / 失败 0 次",
+    "[08:39:04] 报错 0",
+    "[08:39:04] 1366×768 HUD 重叠: []"
+  ],
+  "leaks": [
+    "flyer",
+    "tank",
+    "boss"
+  ],
+  "kills": {
+    "grunt": 448,
+    "runner": 156,
+    "tank": 95,
+    "flyer": 164,
+    "boss": 4
+  },
+  "errors": [],
+  "shots": [
+    "C:\\Users\\fengl\\AppData\\Local\\Temp\\neontd-play\\01-start.png",
+    "C:\\Users\\fengl\\AppData\\Local\\Temp\\neontd-play\\02-rotated.png",
+    "C:\\Users\\fengl\\AppData\\Local\\Temp\\neontd-play\\03-wave3.png",
+    "C:\\Users\\fengl\\AppData\\Local\\Temp\\neontd-play\\06-detail.png",
+    "C:\\Users\\fengl\\AppData\\Local\\Temp\\neontd-play\\07-range-preview.png",
+    "C:\\Users\\fengl\\AppData\\Local\\Temp\\neontd-play\\08-zoom.png",
+    "C:\\Users\\fengl\\AppData\\Local\\Temp\\neontd-play\\04-wave8.png",
+    "C:\\Users\\fengl\\AppData\\Local\\Temp\\neontd-play\\05-wave13.png",
+    "C:\\Users\\fengl\\AppData\\Local\\Temp\\neontd-play\\09-end.png",
+    "C:\\Users\\fengl\\AppData\\Local\\Temp\\neontd-play\\10-small-screen.png"
+  ],
+  "counts": {
+    "builds": 12,
+    "upgrades": 44,
+    "fails": 0
+  }
+}

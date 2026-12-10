@@ -1,0 +1,11 @@
+{
+  "radius0": 57,
+  "radius1": 26,
+  "hot1": "cannon",
+  "hot2": "frost",
+  "hotEsc": null,
+  "paused": true,
+  "buildWhilePaused": 0,
+  "resumed": true,
+  "rangePreviewExists": 0
+}

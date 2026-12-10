@@ -1,0 +1,98 @@
+[
+  {
+    "level": 1,
+    "name": "霓虹走廊",
+    "mapHalf": 23,
+    "pathPoints": 10,
+    "pathLen": 0,
+    "plots": 12,
+    "covMin": 14,
+    "covMed": 23,
+    "covMax": 31,
+    "gold": 290,
+    "lives": 20,
+    "hpBase": 0.94,
+    "speedBase": 1,
+    "radius": 58,
+    "towersMaxLv": 5,
+    "run": {
+      "wave": 2,
+      "lives": 14,
+      "enemies": 11,
+      "gold": 400
+    },
+    "errors": []
+  },
+  {
+    "level": 2,
+    "name": "同心回环",
+    "mapHalf": 24,
+    "pathPoints": 11,
+    "pathLen": 0,
+    "plots": 13,
+    "covMin": 18,
+    "covMed": 23,
+    "covMax": 29,
+    "gold": 285,
+    "lives": 20,
+    "hpBase": 1.02,
+    "speedBase": 1.03,
+    "radius": 60,
+    "towersMaxLv": 5,
+    "run": {
+      "wave": 1,
+      "lives": 14,
+      "enemies": 0,
+      "gold": 395
+    },
+    "errors": []
+  },
+  {
+    "level": 3,
+    "name": "齿轮网",
+    "mapHalf": 24,
+    "pathPoints": 12,
+    "pathLen": 0,
+    "plots": 14,
+    "covMin": 21,
+    "covMed": 26,
+    "covMax": 40,
+    "gold": 280,
+    "lives": 18,
+    "hpBase": 1.05,
+    "speedBase": 1.06,
+    "radius": 60,
+    "towersMaxLv": 5,
+    "run": {
+      "wave": 1,
+      "lives": 12,
+      "enemies": 0,
+      "gold": 390
+    },
+    "errors": []
+  },
+  {
+    "level": 4,
+    "name": "深渊螺旋",
+    "mapHalf": 25,
+    "pathPoints": 13,
+    "pathLen": 0,
+    "plots": 15,
+    "covMin": 12,
+    "covMed": 26,
+    "covMax": 31,
+    "gold": 290,
+    "lives": 16,
+    "hpBase": 1.08,
+    "speedBase": 1.08,
+    "radius": 63,
+    "towersMaxLv": 5,
+    "run": {
+      "wave": 1,
+      "lives": 16,
+      "enemies": 6,
+      "gold": 367
+    },
+    "errors": []
+  }
+]

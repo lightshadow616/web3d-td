@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+  <title>NEON TD · 3D 塔防</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <canvas id="renderCanvas" touch-action="none"></canvas>
+
+  <div id="loading">
+    <div class="loading-inner">
+      <div class="ring"></div>
+      <p>正在构建 3D 世界…</p>
+    </div>
+  </div>
+
+  <div id="hud" class="hidden">
+    <header class="topbar">
+      <div class="brand"><span class="pulse"></span>NEON <b>TD</b><span class="level-tag" id="levelTag"></span></div>
+
+      <div class="stats">
+        <div class="stat"><i>生命</i><b id="statLives">20</b></div>
+        <div class="stat"><i>金币</i><b id="statGold" class="gold">280</b></div>
+        <div class="stat"><i>波次</i><b id="statWave">0 / 20</b></div>
+        <div class="stat"><i>分数</i><b id="statScore">0</b></div>
+      </div>
+
+      <div class="wavebox">
+        <div class="wave-top">
+          <span id="waveStatus">等待部署</span>
+        </div>
+        <div class="bar"><span id="waveBar"></span></div>
+      </div>
+
+      <div class="actions">
+        <button class="btn primary" id="btnNextWave">开始下一波 <kbd>N</kbd></button>
+        <button class="btn" id="btnSpeed">速度 ×1</button>
+        <button class="btn" id="btnPause">暂停 <kbd>空格</kbd></button>
+        <button class="btn icon" id="btnSound" title="音效开关">🔊</button>
+      </div>
+    </header>
+
+    <section class="panel build" id="buildPanel">
+      <h3>建造 <small>选一种炮塔，再点击地面上的发光平台</small></h3>
+      <div class="cards" id="buildCards"></div>
+    </section>
+
+    <section class="panel detail hidden" id="detailPanel">
+      <div class="detail-head">
+        <h3 id="detailName">—</h3>
+        <button class="close" id="btnCloseDetail">×</button>
+      </div>
+      <div class="detail-body">
+        <div class="row"><span>等级</span><b id="detailLevel">Lv.1</b></div>
+        <div class="row"><span>伤害</span><b id="detailDamage">—</b></div>
+        <div class="row"><span>射程</span><b id="detailRange">—</b></div>
+        <div class="row"><span>射速</span><b id="detailRate">—</b></div>
+      </div>
+      <div class="detail-actions">
+        <button class="btn primary" id="btnUpgrade">升级 <span id="upgradeCost">—</span></button>
+        <button class="btn danger" id="btnSell">出售 <span id="sellValue">—</span></button>
+      </div>
+    </section>
+
+    <div class="hint" id="hint"></div>
+    <div class="banner" id="banner"></div>
+  </div>
+
+  <div id="overlay" class="overlay">
+    <div class="modal" id="modalStart">
+      <h1>NEON <span>TD</span></h1>
+      <p class="sub">Babylon.js 3D 塔防 · 守住核心光塔</p>
+      <ul class="rules">
+        <li><b>1</b><span>左下角选择炮塔，点击地面上的发光平台建造</span></li>
+        <li><b>2</b><span>点击已建成的炮塔可以升级或出售</span></li>
+        <li><b>3</b><span>敌人沿光轨推进，抵达核心会让生命值下降</span></li>
+        <li><b>4</b><span>提前点「开始下一波」能换取额外金币</span></li>
+      </ul>
+      <div class="levels" id="levelSelect"></div>
+      <button class="btn huge" id="btnStart">开 始 防 守</button>
+      <p class="tip">鼠标拖动旋转视角 · 滚轮缩放 · 1/2/3 或 Q/W/E 选塔 · 空格暂停</p>
+      <p class="best-line" id="bestLine"></p>
+    </div>
+
+    <div class="modal hidden" id="modalEnd">
+      <h1 id="endTitle">核心被摧毁</h1>
+      <p class="sub" id="endSub"></p>
+      <div class="end-stats">
+        <div><i>坚守波次</i><b id="endWave">0</b></div>
+        <div><i>击杀总数</i><b id="endKills">0</b></div>
+        <div><i>漏过敌人</i><b id="endLeaks">0</b></div>
+        <div><i>最终得分</i><b id="endScore">0</b></div>
+      </div>
+      <p class="end-meta" id="endMeta"></p>
+      <button class="btn huge" id="btnNext">进 入 下 一 关</button>
+      <button class="btn huge" id="btnRestart">重 新 开 始</button>
+    </div>
+  </div>
+
+  <canvas id="fx"></canvas>
+
+  <script src="lib/babylon.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/world.js"></script>
+  <script src="js/entities.js"></script>
+  <script src="js/fx.js"></script>
+  <script src="js/game.js"></script>
+  <script>
+    window.addEventListener('load', function () {
+      try {
+        TD.boot();
+      } catch (err) {
+        console.error(err);
+        var el = document.getElementById('loading');
+        if (el) el.innerHTML = '<div class="loading-inner"><p>启动失败：' + (err && err.message ? err.message : err) +
+          '</p><p class="tip">请使用支持 WebGL2 的浏览器（Chrome / Edge）打开。</p></div>';
+      }
+    });
+  </script>
+</body>
+</html>

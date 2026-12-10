@@ -1,0 +1,11 @@
+﻿[init] {"hasTD":true,"hasGame":true,"plots":12,"fps":4,"webgl":2,"pathLen":166}
+[clickBuild] {"target":{"index":8,"x":908.8474588148189,"y":282.5716004335723},"clickBuild":{"occupied":true,"towers":1,"gold":190,"selected":false}}
+[build] {"built":8,"towers":9}
+[combat] {"wave":1,"waveState":"spawning","enemies":1,"projectiles":0,"score":130,"gold":2940,"lives":20,"towers":9}
+[afterWave1] {"wave":2,"waveState":"spawning","enemies":3,"score":281,"gold":2995,"lives":20,"fps":4}
+[actions] {"lv2":2,"lv3":3,"stayed":false,"speed1":1,"paused":true,"towersLeft":8}
+[wave9] {"wave":9,"enemies":9,"lives":20,"score":389,"meshes":281,"materials":117,"particles":10,"fps":5}
+[gameover] {"over":true,"overlayVisible":true,"endTitle":"核心被摧毁","restartVisible":true}
+[errors] 0 []
+[warns] 0 []
+[shots] C:\Users\fengl\AppData\Local\Temp\neontd-test
