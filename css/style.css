@@ -483,3 +483,252 @@ kbd {
   .detail { bottom: 200px; }
   .hint { left: 14px; top: 76px; max-width: 300px; }
 }
+
+/* =========================================================================
+ * 核心修护按钮
+ * ========================================================================= */
+.btn.repair {
+  color: #b7ffdd;
+  background: rgba(14, 58, 46, .62);
+  border-color: rgba(60, 255, 170, .38);
+}
+.btn.repair:hover:not(:disabled) {
+  background: rgba(20, 82, 62, .85);
+  border-color: rgba(90, 255, 190, .8);
+  color: #eafff5;
+}
+.btn.repair.ready {
+  border-color: rgba(70, 255, 180, .75);
+  box-shadow: 0 0 16px rgba(60, 255, 170, .28);
+}
+.btn.repair.poor:not(:disabled) { color: #86a79a; border-color: rgba(70, 160, 120, .3); }
+.btn.repair span { margin-left: 2px; font-variant-numeric: tabular-nums; opacity: .95; }
+#repairCost.bump { display: inline-block; animation: costBump .42s ease; }
+@keyframes costBump {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.3); color: #ffe28a; }
+  100% { transform: scale(1); }
+}
+
+/* =========================================================================
+ * 3D 卡通风格皮肤（body[data-style="toon"]）
+ *   3D 场景由 world.js 切换，这里只把 HUD 换成"纸片 + 粗描边"的卡通面板
+ * ========================================================================= */
+body[data-style="toon"] {
+  --cyan: #1f9bff;
+  --green: #22b573;
+  --gold: #e08a00;
+  --red: #e0455c;
+  --ink: #12202c;
+  --dim: #5d7183;
+  --panel: #ffffff;
+  --stroke: #12202c;
+  background: #e8f5ff;
+  color: var(--ink);
+}
+body[data-style="toon"] #loading { background: linear-gradient(180deg, #cfeaff, #f7fff9); }
+body[data-style="toon"] .loading-inner .ring {
+  border-color: rgba(18, 32, 44, .18);
+  border-top-color: #1f9bff;
+  box-shadow: none;
+}
+
+body[data-style="toon"] .topbar,
+body[data-style="toon"] .panel {
+  background: #fff;
+  border: 2px solid #12202c;
+  border-radius: 16px;
+  box-shadow: 5px 6px 0 rgba(18, 32, 44, .18);
+  backdrop-filter: none;
+}
+
+body[data-style="toon"] .brand { color: #12202c; }
+body[data-style="toon"] .brand b { color: #1f9bff; }
+body[data-style="toon"] .brand .pulse { background: #1f9bff; box-shadow: none; }
+
+body[data-style="toon"] .stat {
+  background: #eef6ff;
+  border: 2px solid #12202c;
+  border-radius: 11px;
+}
+body[data-style="toon"] .stat i { color: #5d7183; }
+body[data-style="toon"] .stat b { color: #12202c; }
+body[data-style="toon"] .stat b.gold { color: #d97e00; }
+body[data-style="toon"] .stat b.danger { color: #d8324b; }
+
+body[data-style="toon"] .wave-top { color: #5d7183; }
+body[data-style="toon"] .bar {
+  height: 10px;
+  border-radius: 6px;
+  background: #e3eef7;
+  border: 2px solid #12202c;
+}
+body[data-style="toon"] .bar > span {
+  background: #1f9bff;
+  box-shadow: none;
+  border-radius: 4px;
+}
+
+body[data-style="toon"] .btn {
+  background: #fff;
+  color: #12202c;
+  border: 2px solid #12202c;
+  border-radius: 12px;
+  font-weight: 700;
+  box-shadow: 0 3px 0 #12202c;
+  transition: .1s ease;
+}
+body[data-style="toon"] .btn:hover:not(:disabled) {
+  background: #f0f8ff;
+  color: #12202c;
+  border-color: #12202c;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 0 #12202c;
+}
+body[data-style="toon"] .btn:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #12202c;
+}
+body[data-style="toon"] .btn:disabled { opacity: .45; box-shadow: 0 3px 0 rgba(18, 32, 44, .5); }
+body[data-style="toon"] .btn.primary {
+  background: #ffd166;
+  color: #221703;
+  border-color: #12202c;
+  box-shadow: 0 3px 0 #12202c;
+}
+body[data-style="toon"] .btn.primary:hover:not(:disabled) { background: #ffdf8c; color: #221703; }
+body[data-style="toon"] .btn.danger { background: #ffe1e5; color: #a3182a; border-color: #12202c; }
+body[data-style="toon"] .btn.repair {
+  background: #d9ffe9;
+  color: #0f6b45;
+  border-color: #12202c;
+}
+body[data-style="toon"] .btn.repair.ready { box-shadow: 0 3px 0 #12202c, 0 0 0 3px rgba(34, 181, 115, .35); }
+body[data-style="toon"] .btn.repair.poor:not(:disabled) { color: #6d8a7d; background: #eef6f1; }
+body[data-style="toon"] kbd {
+  background: #eef4fa;
+  border: 1px solid rgba(18, 32, 44, .4);
+  color: #12202c;
+}
+
+body[data-style="toon"] .panel h3 { color: #12202c; }
+body[data-style="toon"] .panel h3 small { color: #7b8c9c; }
+
+body[data-style="toon"] .card {
+  background: #fff;
+  border: 2px solid #12202c;
+  border-radius: 13px;
+  box-shadow: 0 4px 0 rgba(18, 32, 44, .2);
+}
+body[data-style="toon"] .card::before { opacity: .18; }
+body[data-style="toon"] .card:hover {
+  background: #f7fbff;
+  border-color: #12202c;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 rgba(18, 32, 44, .2);
+}
+body[data-style="toon"] .card.active {
+  background: #fff4d4;
+  border-color: #12202c;
+  box-shadow: 0 4px 0 #12202c, 0 0 0 3px #ffd166 inset;
+}
+body[data-style="toon"] .card-name { color: #12202c; }
+body[data-style="toon"] .card-desc { color: #5d7183; }
+body[data-style="toon"] .card-cost { color: #b87000; }
+body[data-style="toon"] .card .hotkey {
+  background: #12202c;
+  color: #fff;
+}
+
+body[data-style="toon"] .detail-head h3 { color: #12202c; }
+body[data-style="toon"] .detail .row { color: #5d7183; }
+body[data-style="toon"] .detail .row b { color: #12202c; }
+body[data-style="toon"] .close { color: #12202c; }
+
+body[data-style="toon"] .hint {
+  background: #fff;
+  border: 2px solid #12202c;
+  color: #12202c;
+  border-radius: 11px;
+  box-shadow: 4px 4px 0 rgba(18, 32, 44, .18);
+}
+body[data-style="toon"] .banner strong {
+  color: #fff;
+  text-shadow: 0 2px 0 #12202c, 0 0 0 #000;
+  background: #1f9bff;
+  border: 2px solid #12202c;
+  border-radius: 12px;
+  padding: 4px 14px;
+  box-shadow: 0 4px 0 rgba(18, 32, 44, .28);
+}
+body[data-style="toon"] .banner small { color: #a3182a; }
+
+body[data-style="toon"] .overlay {
+  background: rgba(226, 243, 255, .74);
+  backdrop-filter: blur(3px);
+}
+body[data-style="toon"] .modal {
+  background: #fff;
+  border: 3px solid #12202c;
+  border-radius: 22px;
+  box-shadow: 9px 9px 0 rgba(18, 32, 44, .22);
+}
+body[data-style="toon"] .modal h1 { color: #12202c; text-shadow: none; }
+body[data-style="toon"] .modal h1 span { color: #1f9bff; }
+body[data-style="toon"] .modal .sub { color: #5d7183; }
+body[data-style="toon"] .rules li {
+  background: #f2f8ff;
+  border: 2px solid #12202c;
+  border-radius: 11px;
+}
+body[data-style="toon"] .rules li b { background: #1f9bff; color: #fff; }
+body[data-style="toon"] .rules li span { color: #12202c; }
+body[data-style="toon"] .tip { color: #7b8c9c; }
+
+body[data-style="toon"] .level-card {
+  background: #fff;
+  border: 2px solid #12202c;
+  border-radius: 13px;
+  box-shadow: 0 3px 0 rgba(18, 32, 44, .18);
+}
+body[data-style="toon"] .level-card:hover { border-color: #12202c; background: #f7fbff; }
+body[data-style="toon"] .level-card b { color: #12202c; }
+body[data-style="toon"] .level-card i { color: #7b8c9c; }
+body[data-style="toon"] .level-card span { color: #5d7183; }
+body[data-style="toon"] .level-card em { color: #8b9bab; }
+body[data-style="toon"] .level-card.current {
+  background: #fff8e2;
+  border-color: #12202c;
+  box-shadow: 0 3px 0 #12202c, 0 0 0 3px #ffd166 inset;
+}
+body[data-style="toon"] .level-card.current em { color: #b87000; }
+body[data-style="toon"] .level-card.locked { opacity: .62; border-style: dashed; }
+
+body[data-style="toon"] .level-tag {
+  color: #0f5f9c;
+  background: #e3f2ff;
+  border: 1px solid #12202c;
+}
+
+body[data-style="toon"] .end-stats > div {
+  background: #f2f8ff;
+  border: 2px solid #12202c;
+  border-radius: 13px;
+}
+body[data-style="toon"] .end-stats i { color: #5d7183; }
+body[data-style="toon"] .end-stats b { color: #12202c; }
+body[data-style="toon"] .modal.win {
+  border-color: #12202c;
+  box-shadow: 9px 9px 0 #ffd166;
+  animation: winPop .72s cubic-bezier(.2, 1.35, .4, 1) both;
+}
+body[data-style="toon"] .modal.win h1 { color: #12202c; }
+body[data-style="toon"] .modal.win .end-stats b { color: #b87000; }
+body[data-style="toon"] .modal.lose {
+  border-color: #12202c;
+  box-shadow: 9px 9px 0 #ffb1bd;
+  animation: loseShake .5s ease-out both;
+}
+body[data-style="toon"] .modal.lose h1 { color: #d8324b; }
+body[data-style="toon"] .end-meta { color: #6f8494; }
+body[data-style="toon"] .best-line { color: #0f5f9c; }

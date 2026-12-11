@@ -14,12 +14,19 @@
 
   function emat(scene, hex, opts) {
     opts = opts || {};
+    var toon = TD.CONFIG.style === 'toon';
     var m = new BABYLON.StandardMaterial('em' + (uid++), scene);
     var c = C3.FromHexString(hex);
-    m.diffuseColor = c.scale(opts.diffuse != null ? opts.diffuse : 0.32);
-    m.emissiveColor = c.scale(opts.emissive != null ? opts.emissive : 0.85);
-    m.specularColor = new C3(0.65, 0.75, 0.9).scale(opts.spec != null ? opts.spec : 0.35);
-    m.specularPower = 120;
+    if (toon) {
+      m.diffuseColor = c.scale(opts.diffuse != null ? Math.min(1, opts.diffuse * 2.4) : 0.95);
+      m.emissiveColor = c.scale((opts.emissive != null ? opts.emissive : 0.85) * 0.45);
+      m.specularColor = C3.Black();
+    } else {
+      m.diffuseColor = c.scale(opts.diffuse != null ? opts.diffuse : 0.32);
+      m.emissiveColor = c.scale(opts.emissive != null ? opts.emissive : 0.85);
+      m.specularColor = new C3(0.65, 0.75, 0.9).scale(opts.spec != null ? opts.spec : 0.35);
+      m.specularPower = 120;
+    }
     if (opts.alpha != null) m.alpha = opts.alpha;
     if (opts.unlit) m.disableLighting = true;
     if (opts.backFace === false) m.backFaceCulling = false;
@@ -158,7 +165,116 @@
       this.body = shell;
     }
 
+    /* ---- 卡通风格：给每种敌人加一套"一眼认得出"的剪影细节 ---- */
+    if (TD.CONFIG.style === 'toon') this.buildToonDetails(size, accentMat);
+
+    TD.outlineTree(this.root, TD.CONFIG.style === 'toon' ? 0.05 : 0.035);
     this.buildBar();
+  };
+
+  TD.Enemy.prototype.buildToonDetails = function (size, accentMat) {
+    var scene = this.scene;
+    var s = size;
+    var self = this;
+    var t = this.type;
+
+    function put(mesh, x, y, z, mat) {
+      mesh.parent = self.root;
+      mesh.position.set(x, y, z);
+      mesh.isPickable = false;
+      if (mat) mesh.material = mat;
+      return mesh;
+    }
+
+    var whiteMat = new BABYLON.StandardMaterial('eyeWhite' + this.id, scene);
+    whiteMat.diffuseColor = new C3(1, 1, 1);
+    whiteMat.emissiveColor = new C3(0.92, 0.92, 0.92);
+    whiteMat.specularColor = C3.Black();
+
+    var pupilMat = new BABYLON.StandardMaterial('pupilMat' + this.id, scene);
+    pupilMat.diffuseColor = new C3(0.06, 0.07, 0.09);
+    pupilMat.emissiveColor = new C3(0.02, 0.02, 0.03);
+    pupilMat.specularColor = C3.Black();
+
+    // 一对卡通眼：白球 + 黑瞳，朝 +Z（前进方向）
+    function eyes(y, z, spread, dia) {
+      for (var e = -1; e <= 1; e += 2) {
+        var ball = BABYLON.MeshBuilder.CreateSphere('eyeBall', { diameter: dia, segments: 10 }, scene);
+        put(ball, e * spread, y, z, whiteMat);
+        var lp = BABYLON.MeshBuilder.CreateSphere('pupil', { diameter: dia * 0.55, segments: 8 }, scene);
+        put(lp, e * spread, y, z + dia * 0.34, pupilMat);
+      }
+    }
+
+    if (t === 'grunt') {
+      eyes(1.18 * s, 0.40 * s, 0.17 * s, 0.21 * s);
+      // 小短手，一眼看出是"行走单位"
+      for (var a = -1; a <= 1; a += 2) {
+        var arm = BABYLON.MeshBuilder.CreateCapsule('eArm', {
+          height: 0.5 * s, radius: 0.09 * s, tessellation: 8, capSubdivisions: 2
+        }, scene);
+        put(arm, a * 0.44 * s, 1.05 * s, 0);
+        arm.rotation.z = a * 0.5;
+        arm.material = this.bodyMat;
+      }
+    } else if (t === 'runner') {
+      // 后掠双翼 + 单眼，速度感
+      for (var w = -1; w <= 1; w += 2) {
+        var wing = BABYLON.MeshBuilder.CreateBox('eFin', {
+          width: 0.5 * s, height: 0.07 * s, depth: 0.34 * s
+        }, scene);
+        put(wing, w * 0.55 * s, 0.05 * s, -0.12 * s, accentMat);
+        wing.rotation.y = w * 0.5;
+        wing.rotation.z = w * 0.15;
+      }
+      var eye = BABYLON.MeshBuilder.CreateSphere('eyeBall', { diameter: 0.26 * s, segments: 10 }, scene);
+      put(eye, 0, 0.1 * s, 0.42 * s, whiteMat);
+      var eyeP = BABYLON.MeshBuilder.CreateSphere('pupil', { diameter: 0.13 * s, segments: 8 }, scene);
+      put(eyeP, 0, 0.1 * s, 0.53 * s, pupilMat);
+    } else if (t === 'tank') {
+      // 前铲 + 双前照灯：重装的"推土机"剪影
+      var plow = BABYLON.MeshBuilder.CreateBox('ePlow', {
+        width: 1.7 * s, height: 0.5 * s, depth: 0.24 * s
+      }, scene);
+      put(plow, 0, 0.42 * s, 1.02 * s);
+      plow.rotation.x = -0.42;
+      plow.material = accentMat;
+      for (var l = -1; l <= 1; l += 2) {
+        var lamp = BABYLON.MeshBuilder.CreateCylinder('eLamp', {
+          height: 0.1 * s, diameter: 0.26 * s, tessellation: 12
+        }, scene);
+        put(lamp, l * 0.42 * s, 1.0 * s, 0.92 * s, whiteMat);
+        lamp.rotation.x = Math.PI / 2;
+      }
+    } else if (t === 'flyer') {
+      // 两片机翼 + 顶部旋翼（旋翼在 updateTransform 里转）
+      for (var g = -1; g <= 1; g += 2) {
+        var blade = BABYLON.MeshBuilder.CreateBox('eWing', {
+          width: 0.9 * s, height: 0.06 * s, depth: 0.26 * s
+        }, scene);
+        put(blade, g * 0.68 * s, 0.05 * s, 0, accentMat);
+        blade.rotation.z = g * 0.1;
+      }
+      this.rotor = BABYLON.MeshBuilder.CreateBox('eRotor', {
+        width: 1.5 * s, height: 0.04 * s, depth: 0.16 * s
+      }, scene);
+      put(this.rotor, 0, 0.62 * s, 0, accentMat);
+      var mast = BABYLON.MeshBuilder.CreateCylinder('eMast', {
+        height: 0.3 * s, diameter: 0.09 * s, tessellation: 8
+      }, scene);
+      put(mast, 0, 0.48 * s, 0);
+      mast.material = this.bodyMat;
+    } else {
+      // BOSS：两只大眼 + 尖角王冠
+      eyes(1.15 * s, 1.02 * s, 0.36 * s, 0.42 * s);
+      for (var c = -1; c <= 1; c += 2) {
+        var horn = BABYLON.MeshBuilder.CreateCylinder('eHorn', {
+          height: 0.8 * s, diameterTop: 0, diameterBottom: 0.26 * s, tessellation: 5
+        }, scene);
+        put(horn, c * 0.62 * s, 1.86 * s, 0.2 * s, accentMat);
+        horn.rotation.z = c * 0.42;
+      }
+    }
   };
 
   TD.Enemy.prototype.buildBar = function () {
@@ -247,6 +363,7 @@
     this.root.rotation.y = this.facing;
 
     if (this.spinner) this.spinner.rotation.y += 0.08;
+    if (this.rotor) this.rotor.rotation.y += 0.55;
 
     if (this.bar) {
       this.bar.position.set(px, hover + this.def.barY, pz);
@@ -399,9 +516,16 @@
       return mesh;
     }
 
-    var baseMat = emat(scene, '#3b4a60', { diffuse: 0.42, emissive: 0.08, spec: 0.22 });
-    var accentMat = emat(scene, accent, { diffuse: 0.22, emissive: 0.9, spec: 0.4 });
-    var accentDim = emat(scene, accent, { diffuse: 0.18, emissive: 0.55, spec: 0.3 });
+    // 卡通模式：塔身用奶油白/浅灰，靠高饱和配色的炮口与黑描边出形
+    var bodyHex = TD.CONFIG.style === 'toon' ? '#efe4cf' : '#3b4a60';
+    var baseMat = emat(scene, bodyHex, { diffuse: 0.42, emissive: 0.08, spec: 0.22 });
+    var TOONT = TD.CONFIG.style === 'toon';
+    var accentMat = emat(scene, accent, TOONT
+      ? { diffuse: 0.78, emissive: 0.16, spec: 0.12 }      // 卡通：颜色像刷的漆，不再发光
+      : { diffuse: 0.22, emissive: 0.9, spec: 0.4 });
+    var accentDim = emat(scene, accent, TOONT
+      ? { diffuse: 0.60, emissive: 0.10, spec: 0.08 }
+      : { diffuse: 0.18, emissive: 0.55, spec: 0.3 });
 
     // 底座
     var foot = BABYLON.MeshBuilder.CreateCylinder('tFoot', {
@@ -552,6 +676,8 @@
       orbit.material = accentDim;
       orbit.isPickable = false;
     }
+
+    TD.outlineTree(this.root, 0.04);
   };
 
   TD.Tower.prototype.upgrade = function () {

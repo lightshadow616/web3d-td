@@ -54,6 +54,8 @@
     this.playTime = 0;
     this.levelIndex = TD.CONFIG.levelIndex || 0;
     this.level = TD.CONFIG.level || TD.LEVELS[0];
+    this.repairs = 0;                       // 本关已修护次数（决定下一次的价格）
+    this.maxLives = TD.CONFIG.startLives;
     // 用 ?level=N 直接进关时，把解锁进度推进到该关，避免"正在玩却被标锁"
     if (this.unlockedCount() < this.levelIndex + 1) this.savePref('unlocked', this.levelIndex + 1);
 
@@ -65,6 +67,7 @@
     if (this.el.btnSound) this.el.btnSound.textContent = this.soundOn ? '🔊' : '🔇';
     if (this.el.levelTag) this.el.levelTag.textContent = '第 ' + (this.levelIndex + 1) + ' 关 · ' + this.level.name;
     document.body.setAttribute('data-level', this.levelIndex + 1);
+    document.body.setAttribute('data-style', TD.CONFIG.style || 'neon');
     this.showBest();
     this.loop();
     this.updateHud(true);
@@ -78,6 +81,7 @@
       'detailName', 'detailLevel', 'detailDamage', 'detailRange', 'detailRate',
       'btnUpgrade', 'upgradeCost', 'btnSell', 'sellValue', 'btnCloseDetail',
       'hint', 'banner', 'overlay', 'modalStart', 'modalEnd', 'btnStart', 'btnRestart', 'btnNext',
+      'btnRepair', 'repairCost',
       'endTitle', 'endSub', 'endWave', 'endKills', 'endLeaks', 'endScore', 'endMeta',
       'bestLine', 'levelTag', 'levelSelect', 'loading'];
     this.el = {};
@@ -154,6 +158,43 @@
     window.location.search = '?level=' + n;
   };
 
+  /* --------------------------- 核心修护 --------------------------- */
+  Game.prototype.repairPrice = function () {
+    var R = TD.CONFIG.repair;
+    return Math.round(R.cost * Math.pow(R.growth, this.repairs || 0));
+  };
+
+  Game.prototype.canRepair = function () {
+    if (!this.started || this.over) return false;
+    if (this.lives >= this.maxLives) return false;
+    if ((this.repairs || 0) >= TD.CONFIG.repair.maxTimes) return false;
+    return this.gold >= this.repairPrice();
+  };
+
+  Game.prototype.repairCore = function () {
+    var R = TD.CONFIG.repair;
+    if (!this.started || this.over) return;
+    if (this.lives >= this.maxLives) { this.hint('核心完好，不需要修护'); return; }
+    if ((this.repairs || 0) >= R.maxTimes) { this.hint('修护次数已用完'); return; }
+    var price = this.repairPrice();
+    if (this.gold < price) { this.hint('金币不足，修护需要 ◈ ' + price); return; }
+
+    this.gold -= price;
+    var before = this.lives;
+    this.lives = Math.min(this.maxLives, this.lives + R.amount);
+    this.repairs = (this.repairs || 0) + 1;
+    this.world.healBase && this.world.healBase();
+    this.sfx('repair');
+    this.hint('核心修护 +' + (this.lives - before) + ' 生命  （-' + price + ' 金币）');
+    this.updateHud(true);
+    if (this.el.repairCost) {
+      // 下一次的价格闪一下，让"越修越贵"看得见
+      this.el.repairCost.classList.add('bump');
+      var costEl = this.el.repairCost;
+      setTimeout(function () { costEl.classList.remove('bump'); }, 420);
+    }
+  };
+
   Game.prototype.unlockNext = function () {
     var next = this.levelIndex + 2;
     if (next > TD.LEVELS.length) return 0;
@@ -165,6 +206,9 @@
     var self = this;
 
     this.el.btnStart.addEventListener('click', function () { self.startGame(); });
+    if (this.el.btnRepair) {
+      this.el.btnRepair.addEventListener('click', function () { self.repairCore(); });
+    }
     this.el.btnRestart.addEventListener('click', function () { window.location.reload(); });
     if (this.el.btnNext) {
       this.el.btnNext.addEventListener('click', function () {
@@ -193,6 +237,7 @@
       if (k === 'Escape') { self.selectBuildType(null, true); self.selectTower(null); return; }
       if (k === 'n' || k === 'N') { self.nextWave(); return; }
       if (k === 'u' || k === 'U') { self.upgradeSelected(); return; }
+      if (k === 'r' || k === 'R') { self.repairCore(); return; }
       if (k === '1' || k === '2' || k === '3') {
         var id = TD.TOWER_ORDER[parseInt(k, 10) - 1];
         if (id) self.selectBuildType(id);
@@ -677,6 +722,19 @@
       e.btnNextWave.innerHTML = '开始下一波 <kbd>N</kbd>';
     }
 
+    // 核心修护：价格随次数上涨，满血/没钱/没开局时禁用
+    if (e.btnRepair) {
+      var price = this.repairPrice();
+      if (e.repairCost) e.repairCost.textContent = '◈ ' + price;
+      var poor = this.gold < price;
+      e.btnRepair.disabled = !this.canRepair();
+      e.btnRepair.classList.toggle('poor', poor);
+      e.btnRepair.classList.toggle('ready', this.canRepair());
+      e.btnRepair.title = this.lives >= this.maxLives
+        ? '核心已满生命'
+        : ('回复 ' + TD.CONFIG.repair.amount + ' 点生命，需 ◈ ' + price + '（R）');
+    }
+
     this.refreshCards();
     if (this.selectedTower && !this.selectedTower.dead) this.refreshDetail();
   };
@@ -819,7 +877,8 @@
     deny:    { f0: 180, f1: 120, dur: 0.12, type: 'square', gain: 0.028 },
     wave:    { f0: 300, f1: 780, dur: 0.3, type: 'sine', gain: 0.05 },
     leak:    { f0: 320, f1: 70, dur: 0.34, type: 'sawtooth', gain: 0.055 },
-    lose:    { f0: 240, f1: 60, dur: 0.8, type: 'sawtooth', gain: 0.07 }
+    lose:    { f0: 240, f1: 60, dur: 0.8, type: 'sawtooth', gain: 0.07 },
+    repair:  { f0: 380, f1: 820, dur: 0.34, type: 'sine', gain: 0.055 }
   };
 
   Game.prototype.sfx = function (kind) {

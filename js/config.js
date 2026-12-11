@@ -41,7 +41,19 @@ window.TD = window.TD || {};
     plotSpacing: 5.6,     // 平台之间最小间距
     plotMinCoverage: 14,  // 平台对路径的最小覆盖点数，低于此值不生成
 
-    camera: { alpha: Math.PI / 2, beta: 0.87, radius: 57, target: { x: 0, y: 0, z: 0 } }
+    camera: { alpha: Math.PI / 2, beta: 0.87, radius: 57, target: { x: 0, y: 0, z: 0 } },
+
+    // 视觉风格：'toon'（3D 卡通，默认）| 'neon'（霓虹夜景）
+    // 想回看霓虹版：index.html?style=neon ；想强制卡通：?style=toon
+    style: 'toon',
+
+    // 核心修护：消耗金币把生命补回来，价格逐次上涨（后期金币的第二个出口）
+    repair: {
+      amount: 5,        // 每次修护回复的生命
+      cost: 320,        // 首次价格
+      growth: 1.55,     // 每修一次，下一次价格 ×1.55
+      maxTimes: 99      // 单关上限（生命补满自然买不了）
+    }
   };
 
   /* =========================================================================
@@ -77,6 +89,43 @@ window.TD = window.TD || {};
     ringIdle: '#b03a66', ringHover: '#ff6ba6', ringReady: '#ff9ec4', ringReadyDim: '#d94d7d'
   };
 
+  /* -------------------------------------------------------------------------
+   * 卡通主题：亮色天空 / 奶油色跑道 / 草绿地面，配色饱和度更高、明度更高
+   *   sky 用于背景渐变（上/下两色），其余字段与霓虹主题同名同义
+   * ---------------------------------------------------------------------- */
+  var TOON_CYAN = {
+    sky: ['#a9e2ff', '#f4fffb'],
+    clear: [0.68, 0.88, 0.98], ground: [0.80, 0.92, 0.78],
+    pathSurface: [0.99, 0.96, 0.88], pathEmissive: [0.86, 0.82, 0.72], pathSpec: [0.05, 0.05, 0.06],
+    edge: [0.16, 0.55, 0.86], dash: [0.42, 0.62, 0.78],
+    frame: [0.16, 0.52, 0.84], core: [0.24, 0.70, 0.98],
+    ringIdle: '#4aa8d8', ringHover: '#1f9bff', ringReady: '#3cd47f', ringReadyDim: '#2fbd70'
+  };
+  var TOON_VIOLET = {
+    sky: ['#dcc6ff', '#fff6fb'],
+    clear: [0.86, 0.80, 0.98], ground: [0.86, 0.87, 0.80],
+    pathSurface: [0.99, 0.95, 0.90], pathEmissive: [0.88, 0.82, 0.75], pathSpec: [0.05, 0.04, 0.06],
+    edge: [0.48, 0.28, 0.86], dash: [0.62, 0.52, 0.80],
+    frame: [0.52, 0.34, 0.92], core: [0.56, 0.36, 0.96],
+    ringIdle: '#8d76d6', ringHover: '#8f63ff', ringReady: '#b28cff', ringReadyDim: '#9170e6'
+  };
+  var TOON_AMBER = {
+    sky: ['#ffdca8', '#fff8ea'],
+    clear: [0.98, 0.86, 0.72], ground: [0.88, 0.88, 0.72],
+    pathSurface: [0.99, 0.94, 0.84], pathEmissive: [0.88, 0.78, 0.64], pathSpec: [0.06, 0.05, 0.04],
+    edge: [0.86, 0.52, 0.10], dash: [0.72, 0.56, 0.30],
+    frame: [0.92, 0.58, 0.14], core: [0.98, 0.68, 0.18],
+    ringIdle: '#c98a2e', ringHover: '#ffa62b', ringReady: '#ffc94d', ringReadyDim: '#e0a233'
+  };
+  var TOON_MAGENTA = {
+    sky: ['#ffc2d8', '#fff4f8'],
+    clear: [0.98, 0.80, 0.86], ground: [0.90, 0.86, 0.78],
+    pathSurface: [0.99, 0.95, 0.91], pathEmissive: [0.88, 0.82, 0.76], pathSpec: [0.06, 0.04, 0.05],
+    edge: [0.92, 0.24, 0.48], dash: [0.78, 0.46, 0.58],
+    frame: [0.95, 0.26, 0.52], core: [0.98, 0.30, 0.56],
+    ringIdle: '#cf5b83', ringHover: '#ff4d8d', ringReady: '#ff86b0', ringReadyDim: '#dc5f8c'
+  };
+
   TD.LEVELS = [
     {
       id: 1,
@@ -87,7 +136,7 @@ window.TD = window.TD || {};
       plotMaxCount: 13, plotSpacing: 5.3, plotMinCoverage: 14, plotGridStep: 4,
       startGold: 290, startLives: 20,
       hpBase: 0.94, hpGrow: 1.0, speedBase: 1.0,
-      theme: THEME_CYAN
+      theme: THEME_CYAN, themeToon: TOON_CYAN
     },
     {
       id: 2,
@@ -102,7 +151,7 @@ window.TD = window.TD || {};
       plotMaxCount: 13, plotSpacing: 5.2, plotMinCoverage: 13, plotGridStep: 4,
       startGold: 285, startLives: 20,
       hpBase: 1.02, hpGrow: 1.08, speedBase: 1.03,
-      theme: THEME_VIOLET
+      theme: THEME_VIOLET, themeToon: TOON_VIOLET
     },
     {
       id: 3,
@@ -117,7 +166,7 @@ window.TD = window.TD || {};
       plotMaxCount: 14, plotSpacing: 4.6, plotMinCoverage: 14, plotGridStep: 3.4,
       startGold: 280, startLives: 18,
       hpBase: 1.05, hpGrow: 1.16, speedBase: 1.06,
-      theme: THEME_AMBER
+      theme: THEME_AMBER, themeToon: TOON_AMBER
     },
     {
       id: 4,
@@ -133,7 +182,7 @@ window.TD = window.TD || {};
       plotMaxCount: 16, plotSpacing: 4.6, plotMinCoverage: 12, plotGridStep: 3.5,
       startGold: 290, startLives: 16,
       hpBase: 1.08, hpGrow: 1.22, speedBase: 1.08,
-      theme: THEME_MAGENTA
+      theme: THEME_MAGENTA, themeToon: TOON_MAGENTA
     }
   ];
 
@@ -154,10 +203,23 @@ window.TD = window.TD || {};
     c.hpBase = lv.hpBase;
     c.hpGrow = lv.hpGrow == null ? 1 : lv.hpGrow;
     c.speedBase = lv.speedBase;
-    c.theme = lv.theme;
+    c.theme = (c.style === 'toon' && lv.themeToon) ? lv.themeToon : lv.theme;
     c.camera.radius = Math.round(lv.mapHalf * 2.5);
     return lv;
   };
+
+  // 从 URL 读风格开关：index.html?style=toon
+  TD.readStyle = function () {
+    var m = /[?&]style=([a-z]+)/i.exec(window.location.search || '');
+    if (m) {
+      var s = m[1].toLowerCase();
+      if (s === 'toon' || s === 'neon') TD.CONFIG.style = s;
+    }
+    return TD.CONFIG.style;
+  };
+  TD.isToon = function () { return TD.CONFIG.style === 'toon'; };
+
+  TD.readStyle();
   TD.applyLevel(0);
 
   // ---------------- 炮塔 ----------------
